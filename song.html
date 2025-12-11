@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Song_Git - Music Recommendation System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="song.css">
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header>
+    <div class="nav">
+      <!-- Logo at left -->
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true"></div>
+        <div>
+          <div class="logo-text-main">Song_Git</div>
+          <div class="logo-text-sub">Music Recommendation</div>
+        </div>
+      </div>
+
+      <!-- Home button + Search -->
+      <div class="nav-main">
+        <button class="icon-btn" aria-label="Home" onclick="location.href='index.html'">
+          <svg class="icon-home" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.1 3 10.2V20a1 1 0 0 0 1 1h5.2v-5.4h5.6V21H20a1 1 0 0 0 1-1v-9.8L12 3.1Z" />
+          </svg>
+        </button>
+
+        <form class="search-wrapper" onsubmit="event.preventDefault(); doSearch();">
+          <input id="search-input" type="text" placeholder="Search by song, artist, or mood..." aria-label="Search songs">
+          <div id="audio-tracker-wrap" title="Audio Tracker - detect playing music">
+            <button id="audio-track-btn" class="icon-btn" type="button" onclick="toggleAudioTracker()" title="Start audio tracker">🔊</button>
+            <span id="audio-status" class="audio-status">Tracker off</span>
+          </div>
+          <button class="search-btn" type="submit">
+            <span>⌕</span> Search
+          </button>
+        </form>
+      </div>
+
+      <!-- Auth area (anchors styled as buttons) -->
+      <div id="auth-area" class="auth">
+        <a class="btn-outline" href="signin.html">Sign In</a>
+        <a class="btn-solid" href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="page-inner">
+      <div class="hero-grid">
+        <!-- FEELINGS -->
+        <section class="panel" aria-labelledby="feeling-heading">
+          <div class="panel-content">
+            <div class="panel-header">
+              <div>
+                <h2 id="feeling-heading" class="panel-title">
+                  <span>🌈</span> How are you feeling?
+                </h2>
+                <p class="panel-subtitle">
+                  Tap a mood and let <strong>Song_Git</strong> curate the perfect playlist for you.
+                </p>
+              </div>
+              <div class="pulse-dot" aria-hidden="true"></div>
+            </div>
+
+            <div class="feeling-grid">
+              <button class="mood-chip active" data-mood="happy" type="button">
+                <span class="emoji">😊</span>
+                <span class="label">Happy</span>
+              </button>
+              <button class="mood-chip" data-mood="sad" type="button">
+                <span class="emoji">😔</span>
+                <span class="label">Sad</span>
+              </button>
+              <button class="mood-chip" data-mood="relaxed" type="button">
+                <span class="emoji">😌</span>
+                <span class="label">Relaxed</span>
+              </button>
+              <button class="mood-chip" data-mood="energetic" type="button">
+                <span class="emoji">⚡</span>
+                <span class="label">Energetic</span>
+              </button>
+              <button class="mood-chip" data-mood="romantic" type="button">
+                <span class="emoji">❤️</span>
+                <span class="label">Romantic</span>
+              </button>
+              <button class="mood-chip" data-mood="focus" type="button">
+                <span class="emoji">🎧</span>
+                <span class="label">Focus</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECOMMENDED -->
+        <section class="panel" aria-labelledby="recommend-heading">
+          <div class="panel-content">
+            <div class="panel-header">
+              <div>
+                <h2 id="recommend-heading" class="panel-title">
+                  <span>🎵</span> Recommended for you
+                </h2>
+                <p class="panel-subtitle" id="recommend-subtitle">
+                  Based on your mood: <strong>Happy</strong>
+                </p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button id="refresh-recs" class="icon-btn" title="Refresh recommendations">⟳</button>
+                <div class="pulse-dot" aria-hidden="true" style="width:6px;height:6px;"></div>
+              </div>
+            </div>
+
+            <div id="songs-list" class="songs-list" aria-live="polite"></div>
+
+            <p class="playlist-note">
+              <span class="playlist-dot"></span>
+              <span>Recommendations are for demo only. Connect your data &amp; models to power real-time suggestions.</span>
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p>
+        <strong>Song_Git</strong> is a mood-aware music recommendation system designed to help you discover songs that match how you feel, anytime, anywhere.
+      </p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">About Song_Git</a>
+        <a href="#" class="footer-link">Privacy Policy</a>
+        <a href="#" class="footer-link">Terms of Use</a>
+        <a href="#" class="footer-link">Contact &amp; Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Player modal & toast (same as earlier) -->
+  <div id="player-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Choose player</h3>
+      <p id="modal-song-title"></p>
+      <div class="modal-actions">
+        <button onclick="usePlayer('web')">Web Player (embedded)</button>
+        <button onclick="usePlayer('spotify')">Open in Spotify</button>
+        <button onclick="usePlayer('local')">Choose Local File</button>
+        <button class="modal-close" onclick="closePlayerModal()">Cancel</button>
+      </div>
+      <input id="local-file-picker" type="file" accept="audio/*" style="display:none" onchange="playLocalFile(event)">
+    </div>
+  </div>
+
+  <div id="detector-toast" class="toast" aria-hidden="true"></div>
+
+  <!-- Scripts: load script.js first (UI + tracker) then auth.js (auth handlers) -->
+  <script src="song.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
