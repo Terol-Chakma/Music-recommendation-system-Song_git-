@@ -15,13 +15,55 @@
   <header>
     <div class="nav">
       <!-- Logo at left -->
-      <div class="logo">
-        <div class="logo-mark" aria-hidden="true"></div>
-        <div>
-          <div class="logo-text-main">Song_Git</div>
-          <div class="logo-text-sub">Music Recommendation</div>
-        </div>
+      <div class="logo" onclick="location.href='index.html'" title="Song_Git Home">
+        <!-- INLINE SVG LOGO -->
+        <svg class="app-logo"
+            viewBox="0 0 500 300"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Song_Git Logo"
+            role="img">
+
+          <!-- Background removed for navbar use -->
+          <!-- <rect width="500" height="300" rx="15" fill="#0d1117"/> -->
+
+          <g transform="translate(140, 60)">
+            <circle cx="20" cy="120" r="18" fill="#f778ba"/>
+            <line x1="20" y1="120" x2="20" y2="20" stroke="#f778ba" stroke-width="8" stroke-linecap="round"/>
+
+            <circle cx="100" cy="100" r="18" fill="#a371f7"/>
+            <line x1="100" y1="100" x2="100" y2="20" stroke="#a371f7" stroke-width="8" stroke-linecap="round"/>
+
+            <path d="M20 20 L100 20" stroke="url(#beamGradient)" stroke-width="12" stroke-linecap="round"/>
+
+            <path d="M60 20 C 60 20, 80 -10, 110 -10"
+                  stroke="#58a6ff"
+                  stroke-width="6"
+                  stroke-linecap="round"/>
+
+            <circle cx="110" cy="-10" r="8" fill="#58a6ff"/>
+          </g>
+
+          <defs>
+            <linearGradient id="beamGradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f778ba"/>
+              <stop offset="100%" stop-color="#a371f7"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Brand text -->
+          <text x="250" y="190"
+                text-anchor="middle"
+                font-family="'Segoe UI', Roboto, Helvetica, sans-serif"
+                font-weight="700"
+                font-size="64"
+                letter-spacing="2"
+                fill="#ffffff">
+            Song<tspan fill="#58a6ff">Git</tspan>
+          </text>
+
+        </svg>
       </div>
+
 
       <!-- Home button + Search -->
       <div class="nav-main">
